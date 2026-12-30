@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Mamacita — Carte du bar</title>
-<meta name="description" content="La carte Mamacita : bouteilles, vins, cocktails et shots.">
+<meta name="description" content="La carte Mamacita : bouteilles, vins, cocktails, shots et softs.">
 <style>
 :root{color-scheme:dark;--bg:#000000;--ink:#f7f1e9;--muted:#a9a09b;--red:#ff242e;--line:#302523;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
@@ -53,11 +53,11 @@ footer{border-top:1px solid var(--line);margin:27px 0 0;padding-top:18px;color:#
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 @media(min-width:851px), (min-width:800px) and (orientation:landscape){
-.menu{grid-template-areas:"b c s" "v c s";grid-template-rows:auto auto;row-gap:22px}
+.menu{grid-template-areas:"b c s" "v c f";grid-template-rows:auto auto;row-gap:22px}
 #bouteilles{grid-area:b;padding:0 28px 0 0}
 #vins{grid-area:v;border-left:0;border-top:1px solid var(--line);padding:20px 28px 0 0}
-#cocktails{grid-area:c}#shots{grid-area:s}
-#vins .section-head{margin-bottom:14px}
+#cocktails{grid-area:c}#shots{grid-area:s;padding-right:0}#softs{grid-area:f;border-top:1px solid var(--line);padding-top:20px}
+#vins .section-head,#softs .section-head{margin-bottom:14px}
 .bottle-price{margin:12px 0 15px;font-size:clamp(38px,4.2vw,56px)}
 .includes{padding-top:12px}
 footer{margin-top:22px}
@@ -68,9 +68,14 @@ footer{margin-top:22px}
 #vins{grid-column:2;padding-left:24px!important;border-left:1px solid var(--line)!important}
 #cocktails{grid-column:1;border-left:0;padding:0 24px 15px 0!important}
 #shots{grid-column:2;padding-left:24px!important;border-left:1px solid var(--line)}
+#softs{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:24px 0 0!important}
 .bottle-details{display:block}.bottle-price{margin:12px 0 15px;font-size:50px}.includes{margin-top:0}
 }
-@media(max-width:580px){nav a{padding:10px 12px}.menu{grid-template-areas:none}}
+@media(min-width:800px) and (orientation:landscape) and (max-height:1000px){
+header{height:clamp(110px,19vh,180px)}.menu-top{margin-bottom:10px}nav{margin-bottom:19px;padding-bottom:8px}nav a{padding-block:9px}
+.menu{row-gap:15px}.section-head{margin-bottom:15px}.item{padding:11px 0}.bottle-price{margin:9px 0 11px}.includes{padding-top:10px;line-height:1.45}#softs,#vins{padding-top:15px}footer{margin-top:13px;padding-top:12px}
+}
+@media(max-width:580px){nav{gap:2px;justify-content:space-between}nav a{padding:10px 5px;font-size:13px}.menu{grid-template-areas:none}}
 </style>
 </head>
 <body>
@@ -78,7 +83,7 @@ footer{margin-top:22px}
 <main>
 <div class="menu-top"><h1>Carte du bar</h1></div>
 <nav aria-label="Catégories de la carte">
-<a href="#bouteilles" data-section="bouteilles">Bouteilles</a><a href="#vins" data-section="vins">Vins</a><a href="#cocktails" data-section="cocktails">Cocktails</a><a href="#shots" data-section="shots">Shots</a>
+<a href="#bouteilles" data-section="bouteilles">Bouteilles</a><a href="#vins" data-section="vins">Vins</a><a href="#cocktails" data-section="cocktails">Cocktails</a><a href="#shots" data-section="shots">Shots</a><a href="#softs" data-section="softs">Softs</a>
 </nav>
 <div class="menu">
 <section id="bouteilles" aria-labelledby="titre-bouteilles">
@@ -109,6 +114,14 @@ footer{margin-top:22px}
 <li class="item"><span class="name">Tequila</span><span class="price">6 €</span></li>
 <li class="item"><span class="name">Porn Star</span><span class="price">6 €</span></li>
 <li class="item"><span class="name">Pink Candy</span><span class="price">6 €</span></li>
+</ul>
+</section>
+<section id="softs" aria-labelledby="titre-softs">
+<div class="section-head"><h2 id="titre-softs">Softs</h2></div>
+<ul class="entries">
+<li class="item"><span class="name">Coca-Cola</span><span class="price">6 €</span></li>
+<li class="item"><span class="name">Coca-Cola Zéro</span><span class="price">6 €</span></li>
+<li class="item"><span class="name">Red Bull</span><span class="price">6 €</span></li>
 </ul>
 </section>
 </div>
